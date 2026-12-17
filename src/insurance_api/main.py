@@ -1,8 +1,3 @@
-"""FastAPI app: explainable cross-sell predictions.
-
-Run locally:
-    uvicorn insurance_api.main:app --reload
-"""
 import logging
 import os
 import time

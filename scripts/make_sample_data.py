@@ -1,11 +1,3 @@
-"""Generate a small synthetic dataset with the same columns as the Kaggle data.
-
-Used by tests and CI so the pipeline runs without downloading anything.
-The numbers are made up; real results come from the Kaggle train.csv.
-
-Usage:
-    python scripts/make_sample_data.py --rows 5000 --out data/sample.csv
-"""
 import argparse
 from pathlib import Path
 

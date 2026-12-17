@@ -1,8 +1,3 @@
-"""Train the cross-sell model and save it as one artifact.
-
-Usage:
-    python -m insurance_api.train --data data/train.csv --out models/model.joblib
-"""
 import argparse
 import json
 from datetime import UTC, datetime
@@ -21,7 +16,7 @@ SEED = 42
 
 
 def best_f1_threshold(y_true: np.ndarray, proba: np.ndarray) -> float:
-    """Pick the probability cut-off that maximises F1 on validation data."""
+    """ Pick the probability cut-off that maximises F1 on validation data."""
     precision, recall, thresholds = precision_recall_curve(y_true, proba)
     f1 = 2 * precision * recall / np.clip(precision + recall, 1e-9, None)
     return float(thresholds[np.argmax(f1[:-1])])
@@ -31,7 +26,7 @@ def train(data_path: Path, out_path: Path, params: dict | None = None) -> dict:
     df = pd.read_csv(data_path)
     X, y = clean(df), df[TARGET].astype(int).to_numpy()
 
-    # 70 / 15 / 15: train, validation (threshold), test (reported metrics)
+    # 70% training data 30% left, then 2nd time 15% validation data and 15% test.
     X_train, X_tmp, y_train, y_tmp = train_test_split(X, y, test_size=0.3, stratify=y, random_state=SEED)
     X_val, X_test, y_val, y_test = train_test_split(
         X_tmp, y_tmp, test_size=0.5, stratify=y_tmp, random_state=SEED
