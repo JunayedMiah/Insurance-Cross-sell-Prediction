@@ -8,3 +8,4 @@ mlruns/
 models/*.joblib
 data/*.csv
 !data/.gitkeep
+*.egg-info/
